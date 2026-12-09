@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14122b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>elly.io – Ücretsiz uygulama mağazası</title>
+<style>
+:root{--bg:#fff;--bg2:#f1f3f4;--tx:#202124;--mut:#5f6368;--ac:#01875f;--acx:#fff;--bd:#e0e3e5;--red:#c62828;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131314;--bg2:#252628;--tx:#e8eaed;--mut:#9aa0a6;--ac:#3ddc97;--acx:#06281b;--bd:#333538;--red:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131314;--bg2:#252628;--tx:#e8eaed;--mut:#9aa0a6;--ac:#3ddc97;--acx:#06281b;--bd:#333538;--red:#ff8a80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:0 16px 60px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:12px 0 0}
+.hd{display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.25rem;letter-spacing:-.4px;flex:none}
+.logo svg{width:34px;height:34px}
+.logo i{font-style:normal;color:var(--ac)}
+button,input,select,textarea{font:inherit;color:var(--tx)}
+#q{flex:1;min-width:0;background:var(--bg2);border:0;border-radius:99px;padding:10px 16px}
+.up{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--ac);color:var(--acx);font-size:1.4rem;line-height:1;cursor:pointer}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin:10px -16px 0;padding:0 12px;border-bottom:1px solid var(--bd);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;color:var(--mut);cursor:pointer;font-weight:600;font-size:.92rem}
+.tab.on{color:var(--ac);border-bottom-color:var(--ac)}
+h2.sec{font-size:1.1rem;margin:22px 0 10px}
+.hs{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.tile{flex:none;width:92px;cursor:pointer;text-align:left}
+.tile .ic{width:92px;height:92px;border-radius:22px;font-size:2.6rem}
+.tile b{display:block;font-size:.84rem;font-weight:600;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile span{font-size:.75rem;color:var(--mut)}
+.ic{width:64px;height:64px;border-radius:16px;background:var(--bg2);display:grid;place-items:center;flex:none;font-size:2rem;overflow:hidden}
+.ic img{width:100%;height:100%;object-fit:cover}
+.rw{display:flex;gap:14px;align-items:center;padding:12px 0;cursor:pointer;border-bottom:1px solid var(--bd)}
+.rw .in{flex:1;min-width:0}
+.rw b{display:block;font-size:1rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rw small{display:block;color:var(--mut);font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.get{flex:none;display:inline-block;text-decoration:none;background:var(--bg);color:var(--ac);border:1px solid var(--bd);border-radius:99px;padding:6px 18px;font-weight:700;font-size:.88rem;cursor:pointer}
+.big{display:block;width:100%;text-align:center;text-decoration:none;background:var(--ac);color:var(--acx);border:0;border-radius:99px;padding:12px;font-weight:700;font-size:1rem;cursor:pointer}
+.note{padding:40px 10px;color:var(--mut);text-align:center}
+dialog{border:0;border-radius:20px;background:var(--bg);color:var(--tx);width:min(94vw,480px);padding:20px;max-height:92vh;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+label{display:block;font-size:.82rem;color:var(--mut);margin:12px 0 4px}
+dialog input,dialog select,dialog textarea{background:var(--bg2);border:1px solid transparent;border-radius:10px;padding:10px 12px;width:100%}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.btn{background:var(--ac);color:var(--acx);border:0;border-radius:99px;padding:9px 20px;cursor:pointer;font-weight:700}
+.btn.g{background:transparent;color:var(--ac)}
+.msg{color:var(--red);font-size:.88rem;min-height:1.2em;margin:8px 0 0}
+.meta,.warn{color:var(--mut);font-size:.82rem}
+.ip{display:flex;gap:12px;align-items:center}
+.pl{width:100%;height:72vh;border:0;border-radius:10px;background:#fff}
+.dh{display:flex;gap:16px;align-items:center;margin:6px 0 16px}
+.dh .ic{width:84px;height:84px;border-radius:20px;font-size:2.8rem}
+.dh h1{margin:0;font-size:1.35rem;line-height:1.2}
+.dh span{color:var(--ac);font-weight:600;font-size:.88rem}
+.ds h3{margin:20px 0 6px;font-size:1rem}
+.ds p{margin:0;color:var(--mut);white-space:pre-wrap;word-break:break-word}
+.rm{background:none;border:0;color:var(--red);cursor:pointer;padding:6px 0;font-weight:600}
+#dd{width:min(90vw,340px);border-radius:8px;padding:20px 22px 16px}
+#dd h3{margin:0 0 6px;font-size:1.05rem}
+#dd p{margin:0;color:var(--mut);font-size:.92rem}
+#dd .bs{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+#dd button{padding:8px 16px;border-radius:6px;font-size:.92rem;cursor:pointer;border:1px solid var(--bd);background:transparent}
+#dd button.red{background:#c62828;border-color:#c62828;color:#fff}
+#dd button:disabled{opacity:.6}
+.me{flex:none;background:none;border:1px solid var(--bd);border-radius:99px;padding:7px 12px;font-size:.82rem;cursor:pointer}
+.apk{margin-top:14px;padding:11px}
+[hidden]{display:none!important}
+#pd.fs{width:100vw;max-width:100vw;height:100vh;max-height:100vh;margin:0;border-radius:0;padding:10px}
+#pd.fs .pl{height:calc(100vh - 80px);height:calc(100dvh - 80px)}
+#pd.fs .hint{display:none}
+#pd.fs .row{position:relative;z-index:2;background:var(--bg)}
+.hint{font-size:.8rem;color:var(--mut);margin:0 0 8px}
+.dl{background:none;border:0;color:var(--red);font-size:.82rem;cursor:pointer;padding:2px 0;font-weight:600}
+.rm{border:1px solid var(--red);border-radius:99px;padding:6px 14px}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top">
+<div class="hd">
+<div class="logo">
+<svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="212" y1="372" x2="812" y2="730"><stop offset="0" stop-color="#7a5cff"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient></defs><rect width="1024" height="1024" rx="230" fill="#1a1740"/><g transform="translate(0 -30)"><g fill="url(#lg)"><rect x="212" y="372" width="600" height="260" rx="130"/><ellipse cx="318" cy="610" rx="96" ry="118" transform="rotate(14 318 610)"/><ellipse cx="706" cy="610" rx="96" ry="118" transform="rotate(-14 706 610)"/></g><g fill="#1a1740"><rect x="318" y="448" width="44" height="124" rx="12"/><rect x="278" y="488" width="124" height="44" rx="12"/><circle cx="730" cy="470" r="27" fill="#ffe27a"/><circle cx="784" cy="516" r="27"/><circle cx="730" cy="562" r="27"/><circle cx="676" cy="516" r="27"/></g></g><path transform="translate(512 215)" d="M0-70Q9-9 70 0Q9 9 0 70Q-9 9-70 0Q-9-9 0-70Z" fill="#ffe27a"/></svg>
+<span>elly<i>.io</i></span>
+</div>
+<input id="q" type="search" placeholder="Uygulama ve oyun ara">
+<button class="me" id="auth">Giriş</button>
+<button class="up" id="add" aria-label="Uygulama yükle">+</button>
+</div>
+<div class="tabs" id="tabs"></div>
+</div>
+<a id="apk" class="big apk" hidden>Android için indir (APK)</a>
+<div id="home"></div>
+<div id="list"></div>
+<p id="status" class="note" hidden></p>
+</div>
+
+<dialog id="da">
+<h2 style="margin:0 0 4px">Giriş yap</h2>
+<p class="meta" style="margin:0">Uygulama yüklemek için hesabın olmalı. Hesabın yoksa Kayıt ol'a bas.</p>
+<label for="ae">E-posta</label><input id="ae" type="email" autocomplete="email">
+<label for="ap">Şifre (en az 6 karakter)</label><input id="ap" type="password" autocomplete="current-password">
+<p class="msg" id="am"></p>
+<div class="row" style="margin-top:10px"><button class="btn g" id="ax">Vazgeç</button><span><button class="btn g" id="asu">Kayıt ol</button> <button class="btn" id="ali">Giriş yap</button></span></div>
+</dialog>
+
+<dialog id="ds"><div class="ds" id="dsb"></div></dialog>
+
+<dialog id="dd"><h3>Silinsin mi?</h3><p><b id="dn"></b> kalıcı olarak silinecek. Bu işlem geri alınamaz.</p><p id="de" style="color:#c62828;margin-top:8px"></p><div class="bs"><button id="dc">İptal</button><button id="dy" class="red">Sil</button></div></dialog>
+
+<dialog id="pd" style="width:min(96vw,900px)"><div class="row" style="margin-bottom:6px"><h2 id="pt" style="margin:0;font-size:1.15rem"></h2><span><button class="btn g" id="pfs">Tam ekran</button><button class="btn g" id="pc">Kapat</button></span></div><p class="hint">Klavyeyle oynanan oyunlarda önce oyunun içine bir kez tıkla.</p><div id="pf"></div></dialog>
+
+<dialog id="dlg">
+<h2 style="margin:0 0 4px">Uygulamanı yayınla</h2>
+<p class="meta" style="margin:0">Bağlantı ekle ya da oyunun HTML kodunu yapıştır.</p>
+<label>Simge</label>
+<div class="ip"><div class="ic" id="pv">🎮</div>
+<div style="flex:1"><input id="e" maxlength="4" value="🎮" aria-label="Emoji simge">
+<button class="btn g" id="pick" type="button" style="margin-top:4px;padding-left:0">Kendi resmini yükle</button>
+<input id="file" type="file" accept="image/*" hidden></div></div>
+<label for="t">Ad</label><input id="t" maxlength="60">
+<label for="d">Açıklama</label><textarea id="d" rows="3" maxlength="400"></textarea>
+<label for="src">Nasıl eklemek istersin?</label><select id="src"><option value="url">Bağlantı ile</option><option value="html">HTML kodunu yapıştır</option></select>
+<div id="uw"><label for="u">Bağlantı (https://…)</label><input id="u" type="url" placeholder="https://"></div>
+<div id="hw" hidden><label for="h">HTML kodu (tek dosya, en fazla ~150 KB)</label><textarea id="h" rows="8" spellcheck="false" placeholder="&lt;!DOCTYPE html&gt;…"></textarea></div>
+<label for="c">Kategori</label><select id="c"></select>
+<p class="msg" id="m"></p>
+<div class="row" style="margin-top:10px"><button class="btn g" id="x">Vazgeç</button><button class="btn" id="s">Yayınla</button></div>
+<p class="warn" style="margin:10px 0 0">Yüklediğin içerikten sen sorumlusun. Zararlı veya telifli içerik kaldırılır.</p>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+var SB_URL="https://tesnysfnjklvhxjcvfac.supabase.co";
+var SB_KEY="sb_publishable_h3zi4HmuuZBh5bba0Qtg3Q__wXtnSNl";
+var APK_URL=""; // APK'yı yayınlayınca indirme bağlantısını buraya yaz
+var $=function(i){return document.getElementById(i)};
+var sb=null,user=null,apps=[],cat="",img="",del=null;
+var CATS=["Aksiyon","Macera","Bulmaca","Strateji","Yarış","Spor","Arcade","Platform","Rol Yapma","Simülasyon","Kart ve Masa","Eğitim","Müzik","Araçlar","Diğer"];
+var st=$("status");
+function note(t){st.textContent=t;st.hidden=!t}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function mkIcon(box,im,em){
+ box.textContent="";
+ if(im&&/^data:image\//.test(im)){var i=el("img");i.src=im;i.alt="";box.appendChild(i)}else box.textContent=em||"📦";
+}
+function icon(a){var d=el("div","ic");mkIcon(d,a.img,a.icon);return d}
+function tabs(){
+ var c=$("tabs");c.textContent="";
+ ["Tümü"].concat(CATS).forEach(function(n){
+  var b=el("button","tab"+((n==="Tümü"?"":n)===cat?" on":""),n);
+  b.onclick=function(){cat=n==="Tümü"?"":n;tabs();render()};c.appendChild(b);
+ });
+ CATS.forEach(function(n){if(!$("c").querySelector('[value="'+n+'"]')){var o=el("option","",n);o.value=n;$("c").appendChild(o)}});
+}
+function action(a,cls){
+  var isGame=String(a.kind||"").trim().toLowerCase()==="oyun" || !!a.html;
+  var b=el("button",cls,isGame?"Oyna":"Aç");
+  b.type="button";
+  b.onclick=function(e){
+   e.preventDefault();e.stopPropagation();
+   if(isGame){play(a);return}
+   var u=String(a.url||"").trim();
+   if(/^https?:\/\//i.test(u))window.open(u,"_blank","noopener,noreferrer");
+   else note("Bu uygulamanın geçerli bir bağlantısı yok.");
+  };
+  return b;
+}
+function tile(a){
+ var t=el("div","tile");t.appendChild(icon(a));t.appendChild(el("b","",a.title||""));t.appendChild(el("span","",a.cat||""));
+ t.onclick=function(){show(a)};return t;
+}
+function row(a){
+ var r=el("div","rw");r.appendChild(icon(a));
+ var i=el("div","in");i.appendChild(el("b","",a.title||""));
+ i.appendChild(el("small","",(a.cat||"Uygulama")+" · "+(a.html?"Tarayıcıda oyna":"Bağlantı")));
+ i.appendChild(el("small","",a.desc||""));
+ if(user&&a.by===user.id){var dl=el("button","dl","Sil");dl.onclick=function(e){e.stopPropagation();ask(a)};i.appendChild(dl)}
+ r.appendChild(i);r.appendChild(action(a,"get"));
+ r.onclick=function(){show(a)};return r;
+}
+function render(){
+ var q=$("q").value.toLowerCase().trim(),home=$("home"),box=$("list");
+ home.textContent="";box.textContent="";
+ var r=apps.filter(function(a){
+  return (!cat||a.cat===cat)&&(!q||((a.title||"")+" "+(a.desc||"")).toLowerCase().indexOf(q)>-1)});
+ r.sort(function(a,b){return (b.at||0)-(a.at||0)});
+ if(!r.length){note(apps.length?"Sonuç bulunamadı.":"Henüz uygulama yok. İlk yükleyen sen ol!");return}
+ note("");
+ if(!cat&&!q&&r.length>3){
+  home.appendChild(el("h2","sec","Yeni eklenenler"));
+  var hs=el("div","hs");r.slice(0,10).forEach(function(a){hs.appendChild(tile(a))});home.appendChild(hs);
+  box.appendChild(el("h2","sec","Tüm uygulamalar"));
+ }else{box.appendChild(el("h2","sec",q?"Arama sonuçları":(cat||"Uygulamalar")))}
+ r.forEach(function(a){box.appendChild(row(a))});
+}
+function show(a){
+ var b=$("dsb");b.textContent="";
+ var h=el("div","dh");h.appendChild(icon(a));
+ var t=el("div");t.appendChild(el("h1","",a.title||""));t.appendChild(el("span","",a.cat||"Uygulama"));
+ h.appendChild(t);b.appendChild(h);
+ b.appendChild(action(a,"big"));
+ b.appendChild(el("h3","","Bu uygulama hakkında"));
+ b.appendChild(el("p","",a.desc||"Açıklama eklenmemiş."));
+ var f=el("div","row");f.style.marginTop="22px";
+ var c=el("button","btn g","Kapat");c.style.paddingLeft="0";c.onclick=function(){$("ds").close()};f.appendChild(c);
+ if(user&&a.by===user.id){var x=el("button","rm","Uygulamayı sil");x.onclick=function(){ask(a)};f.appendChild(x)}
+ b.appendChild(f);$("ds").showModal();
+}
+function ask(a){del=a;$("de").textContent="";$("dn").textContent=a.title||"Bu uygulama";$("dd").showModal()}
+$("dc").onclick=function(){$("dd").close()};
+$("dy").onclick=async function(){
+ if(!del||!user||del.by!==user.id)return;
+ var id=del.id;$("dy").disabled=true;
+ var r=await sb.from("apps").delete().eq("id",id).select("id");
+ $("dy").disabled=false;
+ if(r.error||!r.data||!r.data.length){$("de").textContent="Silinemedi. Bu uygulamayı silme yetkin olmayabilir.";return}
+ apps=apps.filter(function(x){return x.id!==id});render();$("dd").close();$("ds").close();
+};
+async function play(a){
+  $("pt").textContent=a.title||"Oyun";
+  var h=$("pf");h.textContent="Oyun yükleniyor…";
+  if(!$("pd").open)$("pd").showModal();
+  try{
+   if(!sb)throw new Error("Veritabanı bağlantısı kurulamadı.");
+   var r=await sb.from("apps").select("html,url,kind").eq("id",a.id).maybeSingle();
+   if(r.error)throw r.error;
+   if(!r.data)throw new Error("Oyun veritabanında bulunamadı.");
+   var code=String(r.data.html||"").trim();
+   var url=String(r.data.url||"").trim();
+   var f=el("iframe","pl");
+   f.title=(a.title||"Oyun")+" oyun ekranı";
+   f.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups");
+   f.setAttribute("allow","fullscreen; gamepad; autoplay");
+   f.setAttribute("allowfullscreen","");
+   f.tabIndex=0;
+   if(code)f.srcdoc=code;
+   else if(/^https?:\/\//i.test(url))f.src=url;
+   else throw new Error("Bu oyunun HTML kodu ve geçerli bağlantısı bulunamadı.");
+   h.textContent="";h.appendChild(f);
+   f.onload=function(){try{f.focus()}catch(e){}};
+  }catch(err){
+   h.textContent="Oyun açılamadı: "+(err&&err.message?err.message:"Bilinmeyen hata");
+  }
+}
+function exitFs(){$("pd").classList.remove("fs");if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){})}
+$("pc").onclick=function(){exitFs();$("pf").textContent="";$("pd").close()};
+$("pd").addEventListener("close",function(){exitFs();$("pf").textContent=""});
+$("pfs").onclick=function(){
+ var f=$("pf").querySelector("iframe");if(!f)return;
+ var rq=f.requestFullscreen||f.webkitRequestFullscreen;
+ if(rq){var p=rq.call(f);if(p&&p.then)p.then(function(){f.focus()}).catch(function(){$("pd").classList.toggle("fs")})}
+ else{$("pd").classList.toggle("fs");f.focus()}
+};
+$("q").oninput=render;
+$("src").onchange=function(){var h=$("src").value==="html";$("uw").hidden=h;$("hw").hidden=!h};
+function openAuth(msg){$("am").textContent=msg||"";$("da").showModal()}
+$("add").onclick=function(){
+ if(!sb){note("Mağazaya bağlanılamadı.");return}
+ if(!user){openAuth("Yüklemek için giriş yap.");return}
+ $("m").textContent="";$("dlg").showModal();
+};
+$("auth").onclick=function(){if(!sb)return;if(user){sb.auth.signOut()}else openAuth("")};
+$("ax").onclick=function(){$("da").close()};
+function trErr(m){
+ if(/invalid login/i.test(m))return"E-posta veya şifre yanlış.";
+ if(/already registered/i.test(m))return"Bu e-posta zaten kayıtlı, giriş yap.";
+ if(/rate limit/i.test(m))return"Çok fazla deneme yapıldı, biraz bekle.";
+ return m;
+}
+async function doAuth(signup){
+ var em=$("ae").value.trim(),pw=$("ap").value,m=$("am");
+ if(!em||pw.length<6){m.textContent="E-posta yaz, şifre en az 6 karakter olsun.";return}
+ m.textContent="Bekle…";
+ var r=signup?await sb.auth.signUp({email:em,password:pw}):await sb.auth.signInWithPassword({email:em,password:pw});
+ if(r.error){m.textContent=trErr(r.error.message);return}
+ if(signup&&!r.data.session){m.textContent="Kayıt oldu. E-postanı doğrulayıp giriş yap.";return}
+ $("ap").value="";$("da").close();
+}
+$("ali").onclick=function(){doAuth(false)};
+$("asu").onclick=function(){doAuth(true)};
+$("x").onclick=function(){$("dlg").close()};
+$("e").oninput=function(){if(!img)mkIcon($("pv"),"",$("e").value)};
+$("pick").onclick=function(){$("file").click()};
+$("file").onchange=function(){
+ var f=this.files&&this.files[0];if(!f||!/^image\//.test(f.type))return;
+ var url=URL.createObjectURL(f),im=new Image();
+ im.onload=function(){
+  var s=Math.min(im.width,im.height),cv=document.createElement("canvas");cv.width=cv.height=128;
+  cv.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,128,128);
+  img=cv.toDataURL("image/webp",.82);if(img.indexOf("data:image/")!==0)img="";
+  URL.revokeObjectURL(url);mkIcon($("pv"),img,"");
+ };
+ im.onerror=function(){$("m").textContent="Resim okunamadı."};im.src=url;
+};
+$("s").onclick=async function(){
+ var t=$("t").value.trim(),u=$("u").value.trim(),m=$("m");
+ if(!t){m.textContent="Bir ad yaz.";return}
+ var isH=$("src").value==="html",code=$("h").value;
+ if(isH){if(code.trim().length<20){m.textContent="HTML kodunu yapıştır.";return}if(code.length>150000){m.textContent="Kod çok büyük (en fazla ~150 KB).";return}}
+ else if(!/^https:\/\/\S+$/i.test(u)){m.textContent="Bağlantı https:// ile başlamalı.";return}
+ $("s").disabled=true;
+ var r=await sb.from("apps").insert({title:t,description:$("d").value.trim(),category:$("c").value,kind:isH?"oyun":"web",url:isH?"":u,html:isH?code:"",icon:$("e").value.trim()||"📦",img:img});
+ $("s").disabled=false;
+ if(r.error){m.textContent="Kaydedilemedi: "+r.error.message;return}
+ ["t","d","u","h"].forEach(function(i){$(i).value=""});img="";mkIcon($("pv"),"","🎮");$("dlg").close();load();
+};
+function map(r){return{id:r.id,title:r.title,desc:r.description,cat:r.category,kind:r.kind,url:r.url,html:String(r.kind||"").trim().toLowerCase()==="oyun",icon:r.icon,img:r.img,by:r.owner,at:Date.parse(r.created_at)||0}}
+async function load(){
+ var r=await sb.from("apps").select("id,owner,title,description,category,kind,url,icon,img,created_at").order("created_at",{ascending:false});
+ if(r.error){note("Liste yüklenemedi: "+r.error.message);return}
+ apps=r.data.map(map);render();
+}
+function setUser(u){user=u||null;$("auth").textContent=user?"Çıkış":"Giriş";render()}
+tabs();
+if(APK_URL){$("apk").href=APK_URL;$("apk").hidden=false}
+if(!window.supabase){note("Mağazaya bağlanılamadı. İnternet bağlantını kontrol et.")}
+else{
+ sb=window.supabase.createClient(SB_URL,SB_KEY);
+ note("Yükleniyor…");
+ sb.auth.getSession().then(function(r){setUser(r.data.session&&r.data.session.user)});
+ sb.auth.onAuthStateChange(function(e,s){setUser(s&&s.user)});
+ load();
+}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+})();
+</script>
+</body>
+</html>
